@@ -6,348 +6,177 @@
 <meta name="description" content="Resume of a security consultant and Marine veteran specializing in vulnerability assessment, NIST-aligned security auditing, and disaster recovery planning for small and mid-sized businesses.">
 <title>Resume — ZAYETS Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  /* LAYOUT */
-  .page-wrap {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 120px 3rem 6rem;
-    position: relative;
+  /* Manila direction, matching index.html. The resume is one continuous
+     record: each section is a band of numbered form fields on one sheet. */
+  :root {
+    --desk:   #EADCBE;
+    --sheet:  #F6EFDF;
+    --tab:    #DDC9A1;
+    --ink:    #2B2117;
+    --ink-2:  #5C4B37;
+    --rule:   #8B7355;
+    --stamp:  #8E2C1F;
+    --sans:   'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+    --typed:  'Courier Prime', 'Courier New', monospace;
   }
 
-  /* PAGE HEADER */
-  .resume-header {
-    margin-bottom: 3rem;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: end;
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  p, h1, h2, h3, ul { margin: 0; }
+
+  a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--stamp); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .typed { font-family: var(--typed); }
+
+  .wrap { max-width: 1296px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 48px) 0; }
+
+  /* ── FOLDER TABS ── */
+  .tabs {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px;
+    position: relative; z-index: 1; margin-bottom: -1px;
+    font-size: 14px; font-weight: 600;
+  }
+  .tab {
+    padding: 9px 18px; background: var(--tab); border: 1px solid var(--rule);
+    border-bottom: none; border-radius: 6px 6px 0 0; text-decoration: none;
+  }
+  .tab:hover { background: var(--sheet); color: var(--ink); }
+  .tab-brand { font-weight: 800; letter-spacing: 0.12em; }
+  .tab[aria-current="page"] {
+    padding: 12px 22px 11px; background: var(--sheet);
+    border-color: var(--ink); border-bottom: 1px solid var(--sheet); font-weight: 800;
   }
 
-  .resume-eyebrow {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .resume-eyebrow::before {
-    content: '';
-    display: inline-block;
-    width: 24px;
-    height: 1px;
-    background: var(--accent);
+  /* ── SHEET AND FIELDS ── */
+  .sheet { background: var(--sheet); border: 1px solid var(--ink); }
+  .fields { display: flex; flex-wrap: wrap; gap: 1px; background: var(--rule); }
+  .field { flex: 1 1 300px; min-width: 0; background: var(--sheet); padding: 12px 20px 16px; }
+  .lbl {
+    margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-2);
   }
 
-  .resume-name {
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    color: var(--text);
+  .strip {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+    padding: 12px 20px; border-bottom: 1px solid var(--ink);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .strip .rev { font-family: var(--typed); font-size: 14px; letter-spacing: 0; text-transform: none; }
+  .subject { padding: 16px 20px 36px; border-bottom: 1px solid var(--rule); }
+  .subject .lbl { margin-bottom: 16px; }
+  h1 { font-weight: 900; font-size: clamp(44px, 7vw, 96px); line-height: 0.92; letter-spacing: -0.045em; }
+  .head-fields .field:first-child { flex: 2 1 340px; }
+  .head-value { font-family: var(--typed); font-size: 18px; }
+  .contact-list { display: flex; flex-direction: column; gap: 2px; font-family: var(--typed); font-size: 16px; }
+  .contact-list a { overflow-wrap: anywhere; }
+
+  /* ── SECTIONS ── */
+  .sec-head { padding: 20px 20px 18px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .sec-head .lbl { margin-bottom: 4px; }
+  h2 { font-weight: 800; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; letter-spacing: -0.02em; }
+  .prose { max-width: 820px; text-wrap: pretty; }
+  .skills .field { flex: 1 1 420px; }
+  .skill-value { font-family: var(--typed); font-size: 15px; }
+
+  /* ── RECORDS: jobs and projects ── */
+  .rec + .rec { border-top: 1px solid var(--ink); }
+  .rec-meta { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .rec-meta .field { flex: 0 1 auto; padding: 12px 20px; }
+  .rec-meta .field:last-child { flex-grow: 1; }
+  .rec-meta .lbl { margin-bottom: 4px; }
+  .rec h3 { font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+  .meta-value { font-family: var(--typed); font-size: 15px; }
+  .rec-body { flex: 999 1 560px; padding: 12px 24px 20px 20px; }
+  .rec-body .lbl { margin-bottom: 8px; }
+  .bullets { max-width: 860px; padding-left: 1.1em; font-size: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .bullets li { padding-left: 0.3em; text-wrap: pretty; }
+  .bullets li::marker { content: '–'; font-family: var(--typed); color: var(--rule); }
+
+  .edu .field:first-child { flex: 2 1 420px; }
+  .edu h3 { font-size: 18px; font-weight: 800; line-height: 1.3; }
+
+  /* ── FOOTER ── */
+  footer { margin-top: 56px; border-top: 1px solid var(--rule); }
+  .footer-inner {
+    max-width: 1296px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 28px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+    font-family: var(--typed); font-size: 14px; color: var(--ink-2);
   }
 
-  .resume-title {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-top: 1rem;
+  /* ── PAGE TRANSITION ── */
+  #page-transition {
+    position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+    display: grid; grid-template-columns: repeat(6, 1fr);
+  }
+  .pt-slice { background: var(--ink); transform: scaleY(0); transform-origin: top; }
+  .js .pt-slice { transform: scaleY(1); }
+
+  @media (max-width: 520px) {
+    .tabs { gap: 4px; font-size: 13px; }
+    .tab { padding: 8px 12px; }
+    .tab[aria-current="page"] { padding: 10px 14px 9px; }
+    .rec-body { padding-right: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #page-transition { display: none; }
   }
 
-  .resume-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    align-items: flex-end;
-  }
-
-  .resume-contact a, .resume-contact span {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    color: var(--muted2);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .resume-contact a:hover { color: var(--accent); }
-
-  /* SECTION */
-  .r-section { margin-bottom: 3rem; }
-
-  .r-section-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .r-section-label {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .r-section-line {
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* SUMMARY */
-  .r-summary {
-    font-size: 0.92rem;
-    color: var(--muted2);
-    line-height: 1.8;
-    padding: 1.5rem;
-    border: 1px solid var(--border);
-    background: var(--bg2);
-  }
-
-  /* SKILLS */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .skill-row {
-    background: var(--bg2);
-    padding: 0.75rem 1.25rem;
-    display: flex;
-    gap: 1rem;
-    align-items: baseline;
-  }
-
-  .skill-label {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    text-transform: uppercase;
-    min-width: 140px;
-    flex-shrink: 0;
-  }
-
-  .skill-value {
-    font-size: 0.82rem;
-    color: var(--muted2);
-    line-height: 1.5;
-  }
-
-  /* JOB ENTRY */
-  .job { margin-bottom: 2.25rem; }
-  .job:last-child { margin-bottom: 0; }
-
-  .job-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 0.2rem;
-    flex-wrap: wrap;
-  }
-
-  .job-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-
-  .job-dates {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .job-org {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    color: var(--accent2);
-    margin-bottom: 0.85rem;
-  }
-
-  .job-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--border2);
-  }
-
-  .job-bullets li {
-    font-size: 0.86rem;
-    color: var(--muted2);
-    line-height: 1.65;
-    position: relative;
-    padding-left: 0.85rem;
-  }
-
-  .job-bullets li::before {
-    content: '–';
-    position: absolute;
-    left: -0.1rem;
-    color: var(--accent);
-    font-family: var(--mono);
-  }
-
-  /* PROJECT ENTRY */
-  .project-entry {
-    border: 1px solid var(--border);
-    background: var(--bg2);
-    padding: 1.5rem;
-    margin-bottom: 1px;
-  }
-
-  .project-entry:last-child { margin-bottom: 0; }
-
-  .project-entry-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 0.2rem;
-    flex-wrap: wrap;
-  }
-
-  .project-entry-name {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-
-  .project-entry-sub {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    color: var(--accent2);
-    margin-bottom: 0.85rem;
-  }
-
-  .project-entry-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .project-entry-bullets li {
-    font-size: 0.84rem;
-    color: var(--muted2);
-    line-height: 1.65;
-    padding-left: 1rem;
-    position: relative;
-  }
-
-  .project-entry-bullets li::before {
-    content: '–';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-family: var(--mono);
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-
-  .tag {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.08em;
-    padding: 0.25rem 0.55rem;
-    border: 1px solid var(--border2);
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  .tag.a { border-color: var(--accent-dim); color: var(--accent); }
-
-  /* EDUCATION */
-  .edu-block {
-    border-left: 2px solid var(--accent);
-    padding: 1rem 1.5rem;
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .edu-degree { font-size: 0.96rem; font-weight: 700; color: var(--text); }
-  .edu-school {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    color: var(--accent2);
-    margin-top: 0.25rem;
-  }
-  .edu-dates {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin-top: 0.15rem;
-  }
-
-  /* FOOTER (resume-specific; base footer/.footer-copy are in styles.css) */
-  .footer-back {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    color: var(--muted2);
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .footer-back:hover { color: var(--accent); }
-
-  @media (max-width: 900px) {
-    /* NAV, footer shared breakpoint rules live in styles.css */
-    .page-wrap { padding: 100px 1.25rem 4rem; }
-    .resume-header { grid-template-columns: 1fr; }
-    .resume-contact { align-items: flex-start; }
-    .skills-grid { grid-template-columns: 1fr; }
-    /* skill-row spans full width on mobile */
-    .skill-row { flex-direction: column; gap: 0.3rem; padding: 0.85rem 1rem; }
-    .skill-label { min-width: unset; }
-    .job-header { flex-direction: column; gap: 0.2rem; }
-    .project-entry-header { flex-direction: column; gap: 0.2rem; }
-  }
-
-  @media (max-width: 480px) {
-    /* Extra small — nav text-link hiding is in styles.css */
-    .resume-name { font-size: 2rem; }
-    .page-wrap { padding: 90px 1rem 3rem; }
-    .job-bullets { padding-left: 0.75rem; }
-    .project-entry { padding: 1.25rem; }
-    .edu-block { padding: 1rem 1.25rem; }
+  /* ── PRINT: plain two-column document, no form boxes ── */
+  @media print {
+    @page { margin: 14mm 13mm; }
+    :root { --desk: #fff; --sheet: #fff; }
+    body { font-size: 11pt; line-height: 1.4; }
+    .tabs, #page-transition, footer { display: none; }
+    .wrap { max-width: none; padding: 0; }
+    .sheet { border: none; }
+    .fields { background: none; gap: 0 18pt; flex-wrap: nowrap; }
+    .field { padding: 3pt 0; }
+    .lbl { font-size: 7pt; margin-bottom: 1pt; }
+    .strip { padding: 0 0 4pt; }
+    .subject { padding: 6pt 0 8pt; border-bottom: none; }
+    h1 { font-size: 30pt; }
+    .head-value, .contact-list { font-size: 10pt; }
+    .sec-head { padding: 12pt 0 4pt; break-inside: avoid; break-after: avoid; }
+    h2 { font-size: 14pt; }
+    .prose { max-width: none; }
+    .skills .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 18pt; }
+    .skill-value, .meta-value { font-size: 9.5pt; }
+    .rec { padding: 4pt 0; }
+    .rec + .rec { border-top: 0.75pt solid var(--rule); }
+    .rec-meta { flex: 0 0 1.85in; gap: 0; }
+    .rec-meta .field { padding: 2pt 0; }
+    .rec h3 { font-size: 11pt; }
+    .rec-body { flex: 1 1 auto; padding: 2pt 0; }
+    .rec-body .lbl { display: none; }
+    .bullets { font-size: 11pt; gap: 2pt; max-width: none; }
+    .rec-meta, .bullets li, .edu { break-inside: avoid; }
+    a { text-decoration: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- PAGE TRANSITION -->
-<div id="page-transition">
+<!-- PAGE TRANSITION OVERLAY -->
+<div id="page-transition" aria-hidden="true">
   <div class="pt-slice"></div>
   <div class="pt-slice"></div>
   <div class="pt-slice"></div>
@@ -356,306 +185,299 @@
   <div class="pt-slice"></div>
 </div>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="index.html">ZAYETS <span>// portfolio</span></a>
-  <ul class="nav-links">
-    <li><a href="index.html#projects">Projects</a></li>
-    <li><a href="index.html#skills">Skills</a></li>
-    <li><a href="resume.html" class="active">Resume</a></li>
-    <li><a href="https://github.com/7a6179657473" target="_blank" rel="noopener"><span class="nav-github-text">GitHub ↗</span><span class="nav-github-short">GH ↗</span><span class="sr-only"> (opens in new tab)</span></a></li>
-  </ul>
+<div class="wrap">
+
+<nav class="tabs" aria-label="Site">
+  <a class="tab tab-brand" href="index.html">ZAYETS</a>
+  <a class="tab" href="index.html#work">Work</a>
+  <a class="tab" href="index.html#capabilities">Capabilities</a>
+  <a class="tab" href="resume.html" aria-current="page">Resume</a>
+  <a class="tab" href="https://github.com/7a6179657473" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
 </nav>
 
-<div class="page-wrap">
+<main class="sheet">
 
   <!-- HEADER -->
-  <div class="resume-header">
-    <div>
-      <p class="resume-eyebrow">What I've been, What I've done</p>
-      <h1 class="resume-name">[Name Redacted]</h1>
-      <p class="resume-title">Security Consultant · Marine Veteran · Administrator</p>
-    </div>
-    <div class="resume-contact">
-      <a href="https://github.com/7a6179657473" target="_blank" rel="noopener">github.com/7a6179657473<span class="sr-only"> (opens in new tab)</span></a>
-      <a href="https://7a6179657473.github.io">7a6179657473.github.io</a>
+  <div class="strip">
+    <span>What I've been, What I've done</span>
+    <span class="rev">Rev. 1.0.10</span>
+  </div>
+  <div class="subject">
+    <p class="lbl">1. Name</p>
+    <h1>[Name Redacted]</h1>
+  </div>
+  <div class="fields head-fields">
+    <div class="field"><p class="lbl">2. Title</p><p class="head-value">Security Consultant · Marine Veteran · Administrator</p></div>
+    <div class="field">
+      <p class="lbl">3. Contact</p>
+      <div class="contact-list">
+        <a href="https://github.com/7a6179657473" target="_blank" rel="noopener">github.com/7a6179657473<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://7a6179657473.github.io">7a6179657473.github.io</a>
+      </div>
     </div>
   </div>
 
   <!-- SUMMARY -->
-  <div class="r-section">
-    <div class="r-section-header">
-      <span class="r-section-label">Summary</span>
-      <div class="r-section-line"></div>
+  <section>
+    <div class="sec-head"><p class="lbl">Section 4</p><h2>Summary</h2></div>
+    <div class="field">
+      <p class="prose">
+        Security consultant and Marine veteran focused on helping small and mid-sized businesses
+        identify what's worth protecting and defend it within a realistic budget.
+        Core strengths in vulnerability assessment, NIST-aligned security auditing, and disaster
+        recovery planning, backed by hands-on technical work, including a Dockerized ML pipeline
+        built and operated end to end on current-generation GPU hardware. Translates security
+        findings into decisions an owner can act on, rather than a report that goes unread.
+      </p>
     </div>
-    <p class="r-summary">
-      Security consultant and Marine veteran focused on helping small and mid-sized businesses
-      identify what's worth protecting and defend it within a realistic budget.
-      Core strengths in vulnerability assessment, NIST-aligned security auditing, and disaster
-      recovery planning, backed by hands-on technical work, including a Dockerized ML pipeline
-      built and operated end to end on current-generation GPU hardware. Translates security
-      findings into decisions an owner can act on, rather than a report that goes unread.
-    </p>
-  </div>
+  </section>
 
   <!-- SKILLS -->
-  <div class="r-section">
-    <div class="r-section-header">
-      <span class="r-section-label">Technical Skills</span>
-      <div class="r-section-line"></div>
+  <section class="skills">
+    <div class="sec-head"><p class="lbl">Section 5</p><h2>Technical Skills</h2></div>
+    <div class="fields">
+      <div class="field"><p class="lbl">Security Tools</p><p class="skill-value">Burp Suite, Metasploit, Hashcat, Scapy</p></div>
+      <div class="field"><p class="lbl">Languages</p><p class="skill-value">Python, PowerShell, Bash, TypeScript</p></div>
+      <div class="field"><p class="lbl">Frameworks</p><p class="skill-value">NIST CSF, MITRE ATT&amp;CK, OWASP</p></div>
+      <div class="field"><p class="lbl">Platforms</p><p class="skill-value">Windows, Linux (Ubuntu), WSL2, Docker</p></div>
+      <div class="field"><p class="lbl">Domains</p><p class="skill-value">Penetration Testing, Vulnerability Assessment, Threat Detection, Incident Response, Wireless Security, Network Security, Disaster Recovery</p></div>
+      <div class="field"><p class="lbl">AI / ML Tooling</p><p class="skill-value">Stable Diffusion (SD 1.5, SDXL, FLUX.1 Dev), ControlNet (FLUX Canny), ComfyUI, SD Forge, Kohya_ss, ai-toolkit, PyTorch, rembg</p></div>
     </div>
-    <div class="skills-grid">
-      <div class="skill-row">
-        <span class="skill-label">Security Tools</span>
-        <span class="skill-value">Burp Suite, Metasploit, Hashcat, Scapy</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Languages</span>
-        <span class="skill-value">Python, PowerShell, Bash, TypeScript</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Frameworks</span>
-        <span class="skill-value">NIST CSF, MITRE ATT&amp;CK, OWASP</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Platforms</span>
-        <span class="skill-value">Windows, Linux (Ubuntu), WSL2, Docker</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Domains</span>
-        <span class="skill-value">Penetration Testing, Vulnerability Assessment, Threat Detection, Incident Response, Wireless Security, Network Security, Disaster Recovery</span>
-      </div>
-      <div class="skill-row" style="grid-column: span 1;">
-        <span class="skill-label">AI / ML Tooling</span>
-        <span class="skill-value">Stable Diffusion (SD 1.5, SDXL, FLUX.1 Dev), ControlNet (FLUX Canny), ComfyUI, SD Forge, Kohya_ss, ai-toolkit, PyTorch, rembg</span>
-      </div>
-    </div>
-  </div>
+  </section>
 
   <!-- EXPERIENCE -->
-  <div class="r-section">
-    <div class="r-section-header">
-      <span class="r-section-label">Professional Experience</span>
-      <div class="r-section-line"></div>
-    </div>
+  <section>
+    <div class="sec-head"><p class="lbl">Section 6</p><h2>Professional Experience</h2></div>
 
-    <div class="job">
-      <div class="job-header">
-        <span class="job-title">Independent IT &amp; Security Consultant (Solo MSP)</span>
-        <span class="job-dates">2026 – Present</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Position</p><h3>Independent IT &amp; Security Consultant (Solo MSP)</h3></div>
+        <div class="field"><p class="lbl">Organization</p><p class="meta-value">Independent Consulting</p></div>
+        <div class="field"><p class="lbl">Dates</p><p class="meta-value">2026 – Present</p></div>
       </div>
-      <div class="job-org">Independent Consulting</div>
-      <ul class="job-bullets">
-        <li>Provide end-to-end managed IT and security services to small business clients as a one-person MSP, spanning systems administration, help-desk support, and network and physical-security assessment.</li>
-        <li>Deploy and administer Microsoft 365 Business Premium environments: tenant setup, domain and email configuration, licensing strategy, and MX-cutover risk planning, with Intune/Autopilot device management scoped as the next phase.</li>
-        <li>Conduct structured network and physical-security assessments (asset inventory, topology mapping, physical walkthrough, and documentation-gap analysis), diagnosing at the shared root-cause layer to resolve correlated faults with a single coordinated fix.</li>
-        <li>Maintain a reusable 11-document engagement template pack and house-style documentation standard that keep client deliverables consistent and cut setup time as the client base grows.</li>
-      </ul>
-    </div>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Provide end-to-end managed IT and security services to small business clients as a one-person MSP, spanning systems administration, help-desk support, and network and physical-security assessment.</li>
+          <li>Deploy and administer Microsoft 365 Business Premium environments: tenant setup, domain and email configuration, licensing strategy, and MX-cutover risk planning, with Intune/Autopilot device management scoped as the next phase.</li>
+          <li>Conduct structured network and physical-security assessments (asset inventory, topology mapping, physical walkthrough, and documentation-gap analysis), diagnosing at the shared root-cause layer to resolve correlated faults with a single coordinated fix.</li>
+          <li>Maintain a reusable 11-document engagement template pack and house-style documentation standard that keep client deliverables consistent and cut setup time as the client base grows.</li>
+        </ul>
+      </div>
+    </article>
 
-    <div class="job">
-      <div class="job-header">
-        <span class="job-title">Plant Administrator</span>
-        <span class="job-dates">April 2023 – September 2025</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Position</p><h3>Plant Administrator</h3></div>
+        <div class="field"><p class="lbl">Organization</p><p class="meta-value">Mutual Materials</p></div>
+        <div class="field"><p class="lbl">Dates</p><p class="meta-value">April 2023 – September 2025</p></div>
       </div>
-      <div class="job-org">Mutual Materials</div>
-      <ul class="job-bullets">
-        <li>Oversaw purchase order activity totaling more than $9M across two manufacturing facilities, coordinating with vendors and internal stakeholders to keep procurement on track.</li>
-        <li>Built a budgeting tool in Excel for both plants, improving expenditure visibility and reporting accuracy for leadership.</li>
-        <li>Produced weekly and monthly reports covering inventory performance, production yields, and budget status.</li>
-        <li>Ran regular inventory audits to reduce discrepancies and maintain appropriate stock levels.</li>
-        <li>Managed time cards and attendance records for temporary employees from multiple staffing agencies.</li>
-        <li>Served on the safety committee, reviewing incidents and delivering department safety briefs.</li>
-      </ul>
-    </div>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Oversaw purchase order activity totaling more than $9M across two manufacturing facilities, coordinating with vendors and internal stakeholders to keep procurement on track.</li>
+          <li>Built a budgeting tool in Excel for both plants, improving expenditure visibility and reporting accuracy for leadership.</li>
+          <li>Produced weekly and monthly reports covering inventory performance, production yields, and budget status.</li>
+          <li>Ran regular inventory audits to reduce discrepancies and maintain appropriate stock levels.</li>
+          <li>Managed time cards and attendance records for temporary employees from multiple staffing agencies.</li>
+          <li>Served on the safety committee, reviewing incidents and delivering department safety briefs.</li>
+        </ul>
+      </div>
+    </article>
 
-    <div class="job">
-      <div class="job-header">
-        <span class="job-title">Cybersecurity Consultant</span>
-        <span class="job-dates">March 2019 – October 2023</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Position</p><h3>Cybersecurity Consultant</h3></div>
+        <div class="field"><p class="lbl">Organization</p><p class="meta-value">Freelance</p></div>
+        <div class="field"><p class="lbl">Dates</p><p class="meta-value">March 2019 – October 2023</p></div>
       </div>
-      <div class="job-org">Freelance</div>
-      <ul class="job-bullets">
-        <li>Performed security audits and vulnerability assessments for small and mid-sized businesses.</li>
-        <li>Assessed network architecture against NIST standards and built prioritized remediation plans.</li>
-        <li>Checked executive digital footprints for credential exposure in known breach databases.</li>
-        <li>Developed disaster recovery and business-continuity plans for system-failure scenarios.</li>
-        <li>Briefed network administrators on threat-actor TTPs and attack vectors, with concrete countermeasures for each.</li>
-        <li>Wrote vulnerability reports for senior administrators and department leadership.</li>
-      </ul>
-    </div>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Performed security audits and vulnerability assessments for small and mid-sized businesses.</li>
+          <li>Assessed network architecture against NIST standards and built prioritized remediation plans.</li>
+          <li>Checked executive digital footprints for credential exposure in known breach databases.</li>
+          <li>Developed disaster recovery and business-continuity plans for system-failure scenarios.</li>
+          <li>Briefed network administrators on threat-actor TTPs and attack vectors, with concrete countermeasures for each.</li>
+          <li>Wrote vulnerability reports for senior administrators and department leadership.</li>
+        </ul>
+      </div>
+    </article>
 
-    <div class="job">
-      <div class="job-header">
-        <span class="job-title">IT Security Consultant</span>
-        <span class="job-dates">July 2021 – October 2021</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Position</p><h3>IT Security Consultant</h3></div>
+        <div class="field"><p class="lbl">Organization</p><p class="meta-value">Non-Profit (Contract)</p></div>
+        <div class="field"><p class="lbl">Dates</p><p class="meta-value">July 2021 – October 2021</p></div>
       </div>
-      <div class="job-org">Non-Profit (Contract)</div>
-      <ul class="job-bullets">
-        <li>Ran a full IT security audit, identifying risks and vulnerabilities across the organization.</li>
-        <li>Tested security controls including firewalls, VPNs, and access management.</li>
-        <li>Worked with IT staff to implement fixes that closed the gaps surfaced in the audit.</li>
-        <li>Documented findings and remediation steps for department leadership.</li>
-      </ul>
-    </div>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Ran a full IT security audit, identifying risks and vulnerabilities across the organization.</li>
+          <li>Tested security controls including firewalls, VPNs, and access management.</li>
+          <li>Worked with IT staff to implement fixes that closed the gaps surfaced in the audit.</li>
+          <li>Documented findings and remediation steps for department leadership.</li>
+        </ul>
+      </div>
+    </article>
 
-    <div class="job">
-      <div class="job-header">
-        <span class="job-title">Administrative Manager, Corporal</span>
-        <span class="job-dates">May 2017 – August 2018</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Position</p><h3>Administrative Manager, Corporal</h3></div>
+        <div class="field"><p class="lbl">Organization</p><p class="meta-value">U.S. Marine Corps — MCU, Expeditionary Warfare School</p></div>
+        <div class="field"><p class="lbl">Dates</p><p class="meta-value">May 2017 – August 2018</p></div>
       </div>
-      <div class="job-org">U.S. Marine Corps — MCU, Expeditionary Warfare School</div>
-      <ul class="job-bullets">
-        <li>Wrote and rolled out unit SOPs for compliance with federal regulations across 300+ multi-service members.</li>
-        <li>Managed onboarding, system integration, and policy training for incoming personnel.</li>
-        <li>Conducted security preparations including building sweeps and device confiscation for Confidential–Secret level briefs.</li>
-        <li>Ran weekly building security rotations to uphold the integrity of data and technology assets.</li>
-      </ul>
-    </div>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Wrote and rolled out unit SOPs for compliance with federal regulations across 300+ multi-service members.</li>
+          <li>Managed onboarding, system integration, and policy training for incoming personnel.</li>
+          <li>Conducted security preparations including building sweeps and device confiscation for Confidential–Secret level briefs.</li>
+          <li>Ran weekly building security rotations to uphold the integrity of data and technology assets.</li>
+        </ul>
+      </div>
+    </article>
 
-    <div class="job">
-      <div class="job-header">
-        <span class="job-title">Administrative Specialist, Lance Corporal</span>
-        <span class="job-dates">June 2016 – February 2017</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Position</p><h3>Administrative Specialist, Lance Corporal</h3></div>
+        <div class="field"><p class="lbl">Organization</p><p class="meta-value">U.S. Marine Corps — MCU, Expeditionary Warfare School</p></div>
+        <div class="field"><p class="lbl">Dates</p><p class="meta-value">June 2016 – February 2017</p></div>
       </div>
-      <div class="job-org">U.S. Marine Corps — MCU, Expeditionary Warfare School</div>
-      <ul class="job-bullets">
-        <li>Processed over 7,500 travel authorizations and vouchers as DTS Routing Official (RO), ODTA, and NDTEA.</li>
-      </ul>
-    </div>
-  </div>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Processed over 7,500 travel authorizations and vouchers as DTS Routing Official (RO), ODTA, and NDTEA.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
 
   <!-- SECURITY RESEARCH -->
-  <div class="r-section">
-    <div class="r-section-header">
-      <span class="r-section-label">Security Research &amp; Responsible Disclosure</span>
-      <div class="r-section-line"></div>
+  <section>
+    <div class="sec-head"><p class="lbl">Section 7</p><h2>Security Research &amp; Responsible Disclosure</h2></div>
+    <div class="field rec-body">
+      <ul class="bullets">
+        <li>Identified and responsibly disclosed real vulnerabilities to educational, state, and enterprise organizations through their public vulnerability disclosure programs (VDPs), with findings spanning reflected and stored XSS, PII exposure, and critical database-credential disclosure.</li>
+        <li>Hunt on HackerOne and Bugcrowd programs against live production targets, focusing on authorization and access-control flaws and reporting only findings with validated, reproducible impact.</li>
+      </ul>
     </div>
-    <ul class="job-bullets">
-      <li>Identified and responsibly disclosed real vulnerabilities to educational, state, and enterprise organizations through their public vulnerability disclosure programs (VDPs), with findings spanning reflected and stored XSS, PII exposure, and critical database-credential disclosure.</li>
-      <li>Hunt on HackerOne and Bugcrowd programs against live production targets, focusing on authorization and access-control flaws and reporting only findings with validated, reproducible impact.</li>
-    </ul>
-  </div>
+  </section>
 
   <!-- PROJECTS -->
-  <div class="r-section">
-    <div class="r-section-header">
-      <span class="r-section-label">Projects</span>
-      <div class="r-section-line"></div>
-    </div>
+  <section>
+    <div class="sec-head"><p class="lbl">Section 8</p><h2>Projects</h2></div>
 
-    <div class="project-entry">
-      <div class="project-entry-header">
-        <span class="project-entry-name">Bug Bounty Ops Lifecycle (Slack + Claude)</span>
-        <span class="job-dates">2026 – Present</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Project</p><h3>Bug Bounty Ops Lifecycle (Slack + Claude)</h3></div>
+        <div class="field"><p class="lbl">Dates</p><p class="meta-value">2026 – Present</p></div>
+        <div class="field"><p class="lbl">Type</p><p class="meta-value">Ongoing · Python · Slack Bolt · Claude Code · systemd · ProjectDiscovery notify</p></div>
+        <div class="field"><p class="lbl">Tags</p><p class="meta-value">Python, Bash, Slack Bolt, Claude Code, systemd, notify, Agent Guardrails</p></div>
       </div>
-      <div class="project-entry-sub">Ongoing · Python · Slack Bolt · Claude Code · systemd · ProjectDiscovery notify</div>
-      <ul class="project-entry-bullets">
-        <li>Designed and run the operating lifecycle for a personal bug bounty stack on a Linux workstation: systemd and cron monitors detect new subdomains and HackerOne disclosures and post to purpose-specific Slack channels, where a Slack-connected Claude agent triages and Claude Code runs local recon.</li>
-        <li>Built a two-stage autonomous triage path on least privilege. A passive first pass flags only anomalies worth a closer look (dangling DNS, odd redirect chains, exposed internal hosts). A single-host deep-dive then runs with an allowlisted tool tier (curl, dig, whois, scope checker) enforced at the Claude Code permission layer, not by prompt.</li>
-        <li>Moved scope and volume decisions out of the model: a code-level escalation gate checks bounty eligibility against the program&#39;s scope list and caps escalations at three per day, added after one recon pass turned up 114 out-of-scope hosts among 176 discovered.</li>
-        <li>Required every finding to clear a 7-question gate and four validation checks before reaching #reports; nothing posts there automatically, which keeps N/A submissions out and protects the validity ratio.</li>
-        <li>Put the stack under change control: toolkit, intel-repo, and docs changes go through branches and PRs that are never auto-merged; a daily timer syncs triage results into the private intel repo as one PR per target, with no LLM in the sync path; and the bot commits from an isolated clone so it can&#39;t sweep in uncommitted operator work.</li>
-        <li>Cut alert noise at the source: union baselines ended flapping from variable passive-recon results, removal-only alerts post without waking the agent, and new targets are seeded from prior manual recon so hosts already reviewed by hand are never re-reported.</li>
-      </ul>
-      <div class="project-tags">
-        <span class="tag a">Python</span><span class="tag a">Bash</span>
-        <span class="tag">Slack Bolt</span><span class="tag">Claude Code</span>
-        <span class="tag">systemd</span><span class="tag">notify</span><span class="tag">Agent Guardrails</span>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Designed and run the operating lifecycle for a personal bug bounty stack on a Linux workstation: systemd and cron monitors detect new subdomains and HackerOne disclosures and post to purpose-specific Slack channels, where a Slack-connected Claude agent triages and Claude Code runs local recon.</li>
+          <li>Built a two-stage autonomous triage path on least privilege. A passive first pass flags only anomalies worth a closer look (dangling DNS, odd redirect chains, exposed internal hosts). A single-host deep-dive then runs with an allowlisted tool tier (curl, dig, whois, scope checker) enforced at the Claude Code permission layer, not by prompt.</li>
+          <li>Moved scope and volume decisions out of the model: a code-level escalation gate checks bounty eligibility against the program&#39;s scope list and caps escalations at three per day, added after one recon pass turned up 114 out-of-scope hosts among 176 discovered.</li>
+          <li>Required every finding to clear a 7-question gate and four validation checks before reaching #reports; nothing posts there automatically, which keeps N/A submissions out and protects the validity ratio.</li>
+          <li>Put the stack under change control: toolkit, intel-repo, and docs changes go through branches and PRs that are never auto-merged; a daily timer syncs triage results into the private intel repo as one PR per target, with no LLM in the sync path; and the bot commits from an isolated clone so it can&#39;t sweep in uncommitted operator work.</li>
+          <li>Cut alert noise at the source: union baselines ended flapping from variable passive-recon results, removal-only alerts post without waking the agent, and new targets are seeded from prior manual recon so hosts already reviewed by hand are never re-reported.</li>
+        </ul>
       </div>
-    </div>
+    </article>
 
-    <div class="project-entry">
-      <div class="project-entry-header">
-        <span class="project-entry-name">AI Shelf Image Generation Pipeline</span>
-        <span class="job-dates">March 2026 – June 2026</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Project</p><h3>AI Shelf Image Generation Pipeline</h3></div>
+        <div class="field"><p class="lbl">Dates</p><p class="meta-value">March 2026 – June 2026</p></div>
+        <div class="field"><p class="lbl">Type</p><p class="meta-value">Commissioned Client Work · Docker · FLUX.1 Dev · ControlNet · ComfyUI</p></div>
+        <div class="field"><p class="lbl">Tags</p><p class="meta-value">Python, Docker, FLUX.1 Dev, ControlNet, Kohya_ss, ComfyUI, PyTorch, CUDA 12.8, rembg</p></div>
       </div>
-      <div class="project-entry-sub">Commissioned Client Work · Docker · FLUX.1 Dev · ControlNet · ComfyUI</div>
-      <ul class="project-entry-bullets">
-        <li>Commissioned by two business owners launching an e-commerce store to deliver product-catalog imagery; sole project manager across 16 phases, manually deploying and operating a Dockerized AI pipeline on an RTX 5080 (Blackwell sm_120) and using Claude AI to parse log dumps while troubleshooting 31 documented build and training errors.</li>
-        <li>Iterated across eight LoRA versions spanning three base model architectures (SD 1.5, Realistic Vision, Juggernaut XL), manually tuning parameters against defined quality goals.</li>
-        <li>Identified SDXL architectural limits for structural prompt control; executed a strategic pivot to FLUX.1 Dev via ComfyUI and ai-toolkit, resolving tier-count and fine-detail rendering blockers.</li>
-        <li>Completed FLUX.1 LoRA training (3,000 steps) using qint8 quantization, the only viable path for sm_120 Blackwell; resolved five previously undocumented ai-toolkit bugs including an O(N³) MemoryManager hang.</li>
-        <li>Integrated FLUX Canny ControlNet (InstantX) as a hard geometric constraint to enforce straight shelf structure and lock tier count, paired with a parametric template script for exact on-demand width/height/tier variants, eliminating per-variant retraining.</li>
-        <li>Ran Krea-2 as the final test model, putting its generations head-to-head against the earlier models&#39; output to compare quality.</li>
-        <li>When a rendering detour broke the angled views, recovered the exact working recipe from a known-good image's embedded PNG metadata and reproduced it pixel-perfect, then built a script that extracts parameters into a self-documenting recipe CSV.</li>
-        <li>Expanded training dataset from 37 to 92+ images; implemented rembg GPU background removal pipeline and built a reusable ComfyUI drag-and-drop inference workflow for production use.</li>
-      </ul>
-      <div class="project-tags">
-        <span class="tag a">Python</span><span class="tag a">Docker</span>
-        <span class="tag">FLUX.1 Dev</span><span class="tag">ControlNet</span>
-        <span class="tag">Kohya_ss</span><span class="tag">ComfyUI</span>
-        <span class="tag">PyTorch</span><span class="tag">CUDA 12.8</span><span class="tag">rembg</span>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Commissioned by two business owners launching an e-commerce store to deliver product-catalog imagery; sole project manager across 16 phases, manually deploying and operating a Dockerized AI pipeline on an RTX 5080 (Blackwell sm_120) and using Claude AI to parse log dumps while troubleshooting 31 documented build and training errors.</li>
+          <li>Iterated across eight LoRA versions spanning three base model architectures (SD 1.5, Realistic Vision, Juggernaut XL), manually tuning parameters against defined quality goals.</li>
+          <li>Identified SDXL architectural limits for structural prompt control; executed a strategic pivot to FLUX.1 Dev via ComfyUI and ai-toolkit, resolving tier-count and fine-detail rendering blockers.</li>
+          <li>Completed FLUX.1 LoRA training (3,000 steps) using qint8 quantization, the only viable path for sm_120 Blackwell; resolved five previously undocumented ai-toolkit bugs including an O(N³) MemoryManager hang.</li>
+          <li>Integrated FLUX Canny ControlNet (InstantX) as a hard geometric constraint to enforce straight shelf structure and lock tier count, paired with a parametric template script for exact on-demand width/height/tier variants, eliminating per-variant retraining.</li>
+          <li>Ran Krea-2 as the final test model, putting its generations head-to-head against the earlier models&#39; output to compare quality.</li>
+          <li>When a rendering detour broke the angled views, recovered the exact working recipe from a known-good image's embedded PNG metadata and reproduced it pixel-perfect, then built a script that extracts parameters into a self-documenting recipe CSV.</li>
+          <li>Expanded training dataset from 37 to 92+ images; implemented rembg GPU background removal pipeline and built a reusable ComfyUI drag-and-drop inference workflow for production use.</li>
+        </ul>
       </div>
-    </div>
+    </article>
 
-    <div class="project-entry">
-      <div class="project-entry-header">
-        <span class="project-entry-name">H1 Hactivity Monitor / Bug Bounty Monitor</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Project</p><h3>H1 Hactivity Monitor / Bug Bounty Monitor</h3></div>
+        <div class="field"><p class="lbl">Type</p><p class="meta-value">Python · HackerOne API · subfinder · httpx · systemd</p></div>
+        <div class="field"><p class="lbl">Tags</p><p class="meta-value">Python, Bash, HackerOne API, subfinder, httpx, systemd, Slack Notify</p></div>
       </div>
-      <div class="project-entry-sub">Python · HackerOne API · subfinder · httpx · systemd</div>
-      <ul class="project-entry-bullets">
-        <li>Developed a two-tool Python recon suite: the H1 Hactivity Monitor polls the HackerOne API for real-time disclosed vulnerability reports, surfacing newly public CVEs and researcher write-ups as they are released.</li>
-        <li>Extended into a full automated recon pipeline using subfinder for subdomain enumeration and httpx for live host probing; runs on a 4-hour systemd timer with a 24-hour rescan gate, diffs target asset baselines, and pushes categorized change alerts to Slack.</li>
-        <li>Engineered for operational reliability: flock-based process locking prevents concurrent runs, automatic state archiving preserves baseline history, and a hardened systemd unit applies filesystem sandboxing and privilege restrictions.</li>
-      </ul>
-      <div class="project-tags">
-        <span class="tag a">Python</span><span class="tag a">Bash</span>
-        <span class="tag">HackerOne API</span><span class="tag">subfinder</span>
-        <span class="tag">httpx</span><span class="tag">systemd</span><span class="tag">Slack Notify</span>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Developed a two-tool Python recon suite: the H1 Hactivity Monitor polls the HackerOne API for real-time disclosed vulnerability reports, surfacing newly public CVEs and researcher write-ups as they are released.</li>
+          <li>Extended into a full automated recon pipeline using subfinder for subdomain enumeration and httpx for live host probing; runs on a 4-hour systemd timer with a 24-hour rescan gate, diffs target asset baselines, and pushes categorized change alerts to Slack.</li>
+          <li>Engineered for operational reliability: flock-based process locking prevents concurrent runs, automatic state archiving preserves baseline history, and a hardened systemd unit applies filesystem sandboxing and privilege restrictions.</li>
+        </ul>
       </div>
-    </div>
+    </article>
 
-    <div class="project-entry">
-      <div class="project-entry-header">
-        <span class="project-entry-name">Seenya — Wireless Device Detection &amp; Monitoring Platform</span>
+    <article class="rec fields">
+      <div class="rec-meta">
+        <div class="field"><p class="lbl">Project</p><h3>Seenya — Wireless Device Detection &amp; Monitoring Platform</h3></div>
+        <div class="field"><p class="lbl">Type</p><p class="meta-value">Python · Flask · Scapy · Angular · WebSocket</p></div>
+        <div class="field"><p class="lbl">Tags</p><p class="meta-value">Python, Scapy, Flask, Angular, WebSocket, OUI Lookup, Wireless Security</p></div>
       </div>
-      <div class="project-entry-sub">Python · Flask · Scapy · Angular · WebSocket</div>
-      <ul class="project-entry-bullets">
-        <li>Built a full-stack wireless MAC address scanner using Python (Flask + Scapy) for packet capture and Angular Material for a real-time monitoring UI, with WebSocket-based live device feeds via Flask-SocketIO.</li>
-        <li>Implemented OUI-based device type identification, signal strength tracking, packet count logging, and first/last-seen timestamps, providing a persistent picture of devices within wireless range.</li>
-        <li>Designed with a phased roadmap: Phase 2 targets SQLite/PostgreSQL logging and alerting on known/unknown devices; Phase 4 targets Hak5 Pineapple module and Raspberry Pi portable deployment.</li>
-      </ul>
-      <div class="project-tags">
-        <span class="tag a">Python</span><span class="tag a">Scapy</span>
-        <span class="tag">Flask</span><span class="tag">Angular</span>
-        <span class="tag">WebSocket</span><span class="tag">OUI Lookup</span><span class="tag">Wireless Security</span>
+      <div class="field rec-body">
+        <p class="lbl">Work performed</p>
+        <ul class="bullets">
+          <li>Built a full-stack wireless MAC address scanner using Python (Flask + Scapy) for packet capture and Angular Material for a real-time monitoring UI, with WebSocket-based live device feeds via Flask-SocketIO.</li>
+          <li>Implemented OUI-based device type identification, signal strength tracking, packet count logging, and first/last-seen timestamps, providing a persistent picture of devices within wireless range.</li>
+          <li>Designed with a phased roadmap: Phase 2 targets SQLite/PostgreSQL logging and alerting on known/unknown devices; Phase 4 targets Hak5 Pineapple module and Raspberry Pi portable deployment.</li>
+        </ul>
       </div>
-    </div>
-  </div>
+    </article>
+  </section>
 
   <!-- EDUCATION -->
-  <div class="r-section">
-    <div class="r-section-header">
-      <span class="r-section-label">Education</span>
-      <div class="r-section-line"></div>
+  <section class="edu">
+    <div class="sec-head"><p class="lbl">Section 9</p><h2>Education</h2></div>
+    <div class="fields">
+      <div class="field"><p class="lbl">Degree</p><h3>Associate of Applied Science — Cybersecurity Penetration Testing</h3></div>
+      <div class="field"><p class="lbl">School</p><p class="meta-value">Mt. Hood Community College</p></div>
+      <div class="field"><p class="lbl">Dates</p><p class="meta-value">September 2019 – December 2020</p></div>
     </div>
-    <div class="edu-block">
-      <div class="edu-degree">Associate of Applied Science — Cybersecurity Penetration Testing</div>
-      <div class="edu-school">Mt. Hood Community College</div>
-      <div class="edu-dates">September 2019 – December 2020</div>
-    </div>
-  </div>
+  </section>
 
-</div><!-- /page-wrap -->
+</main>
+</div>
 
 <footer>
-  <span class="footer-copy">© 2026 ZAYETS</span>
-  <a href="index.html" class="footer-back">← Back to Portfolio</a>
+  <div class="footer-inner">
+    <span>© 2026 ZAYETS</span>
+    <a href="index.html">Back to Portfolio</a>
+  </div>
 </footer>
 
 <script>
+  // Page transition (skipped entirely when the visitor prefers reduced motion)
   const overlay = document.getElementById('page-transition');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slices = overlay.querySelectorAll('.pt-slice');
 
   function transitionOut(href) {
     overlay.style.pointerEvents = 'all';
-    overlay.querySelectorAll('.pt-slice').forEach(s => {
+    slices.forEach(s => {
       s.style.transformOrigin = 'top';
       s.style.transform = 'scaleY(0)';
       s.style.transition = 'none';
     });
-    overlay.offsetHeight;
-    overlay.querySelectorAll('.pt-slice').forEach((s, i) => {
+    overlay.offsetHeight; // force reflow
+    slices.forEach((s, i) => {
       s.style.transition = 'transform 0.45s cubic-bezier(0.76, 0, 0.24, 1)';
       s.style.transitionDelay = (i * 0.055) + 's';
       s.style.transform = 'scaleY(1)';
@@ -664,13 +486,13 @@
   }
 
   function transitionIn() {
-    overlay.querySelectorAll('.pt-slice').forEach(s => {
+    slices.forEach(s => {
       s.style.transformOrigin = 'bottom';
       s.style.transform = 'scaleY(1)';
       s.style.transition = 'none';
     });
     overlay.offsetHeight;
-    overlay.querySelectorAll('.pt-slice').forEach((s, i) => {
+    slices.forEach((s, i) => {
       s.style.transition = 'transform 0.55s cubic-bezier(0.76, 0, 0.24, 1)';
       s.style.transitionDelay = (i * 0.06) + 's';
       s.style.transform = 'scaleY(0)';
@@ -678,19 +500,22 @@
     setTimeout(() => { overlay.style.pointerEvents = 'none'; }, 900);
   }
 
-  document.querySelectorAll('a[href]').forEach(link => {
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto')) return;
-    link.addEventListener('click', function(e) {
-      // Let modifier/middle clicks behave natively (new tab, new window, etc.)
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      transitionOut(href);
+  if (!reduceMotion) {
+    document.querySelectorAll('a[href]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto')) return;
+      link.addEventListener('click', function(e) {
+        // Let modifier/middle clicks behave natively (new tab, new window, etc.)
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        transitionOut(href);
+      });
     });
-  });
 
-  window.addEventListener('load', transitionIn);
+    window.addEventListener('load', transitionIn);
+    window.addEventListener('pageshow', e => { if (e.persisted) transitionIn(); });
+  }
 </script>
 </body>
 </html>
-<!-- Version 1.0.9 -->
+<!-- Version 1.0.10 -->
