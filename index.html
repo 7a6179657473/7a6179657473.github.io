@@ -6,669 +6,216 @@
 <meta name="description" content="Security professional specializing in security management, policy development, disaster recovery planning, and asset governance, helping businesses understand what they need to protect and why.">
 <title>ZAYETS — Security Management & Advisory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
+  /* Manila direction. Standalone on purpose: styles.css carries the dark
+     theme that resume.html still uses. */
+  :root {
+    --desk:   #EADCBE;
+    --sheet:  #F6EFDF;
+    --tab:    #DDC9A1;
+    --ink:    #2B2117;
+    --ink-2:  #5C4B37;
+    --rule:   #8B7355;
+    --stamp:  #8E2C1F;
+    --sans:   'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+    --typed:  'Courier Prime', 'Courier New', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  p, h1, h2, h3, ul, dl, dd { margin: 0; }
+
+  a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--stamp); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .typed { font-family: var(--typed); }
+
+  .wrap { max-width: 1296px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 48px) 0; }
+
+  /* ── FOLDER TABS ── */
+  .tabs {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px;
+    position: relative; z-index: 1; margin-bottom: -1px;
+    font-size: 14px; font-weight: 600;
+  }
+  .tab, .tab-home, .sec-tab { border-radius: 6px 6px 0 0; }
+  .tab {
+    padding: 9px 18px; background: var(--tab);
+    border: 1px solid var(--rule); border-bottom: none; text-decoration: none;
+  }
+  .tab:hover { background: var(--sheet); color: var(--ink); }
+  .tab-home {
+    padding: 12px 22px 11px; background: var(--sheet);
+    border: 1px solid var(--ink); border-bottom-color: var(--sheet);
+    text-decoration: none; font-weight: 800; letter-spacing: 0.12em;
+  }
+  .sec-tab-row { display: flex; }
+  .sec-tab {
+    padding: 9px 20px; background: var(--tab);
+    border: 1px solid var(--rule); border-bottom: none;
+    font-size: 14px; font-weight: 700;
+  }
+
+  /* ── FORM SHEETS AND FIELDS ── */
+  .sheet { background: var(--sheet); border: 1px solid var(--ink); }
+  .section { margin-top: 72px; }
+  .sheet-head { padding: 28px 20px 32px; border-bottom: 1px solid var(--ink); }
+  .sheet-title {
+    font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1.05;
+    letter-spacing: -0.03em; max-width: 900px; text-wrap: balance;
+  }
+  .fields { display: flex; flex-wrap: wrap; gap: 1px; background: var(--rule); }
+  .field { flex: 1 1 300px; min-width: 0; background: var(--sheet); padding: 12px 20px 16px; }
+  .lbl {
+    margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-2);
+  }
+  .field-text { font-size: 16px; text-wrap: pretty; }
+  .field-text + .field-text { margin-top: 12px; }
+  .field-text strong { font-weight: 700; }
+
   /* ── HERO ── */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0;
-    padding-top: 64px;
-    overflow: hidden;
+  .strip {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+    padding: 12px 20px; border-bottom: 1px solid var(--ink);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   }
-
-  .hero-inner {
-    position: relative;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 3rem;
+  .strip .rev { font-family: var(--typed); font-size: 14px; letter-spacing: 0; text-transform: none; }
+  .subject { padding: 16px 20px 40px; border-bottom: 1px solid var(--rule); }
+  .subject .lbl { margin-bottom: 18px; }
+  h1 {
+    font-weight: 900; font-size: clamp(50px, 8.6vw, 124px); line-height: 0.9;
+    letter-spacing: -0.045em; text-wrap: balance;
   }
-
-  .hero-grid-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(74,240,196,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(74,240,196,0.03) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+  .hero-fields { border-bottom: 1px solid var(--rule); }
+  .hero-fields .field { flex: 1 1 260px; }
+  .hero-fields .field:first-child { flex: 2 1 340px; }
+  .hero-value { font-family: var(--typed); font-size: 18px; }
+  .hero-value.status { font-weight: 700; color: var(--stamp); }
+  .summary {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px 56px;
+    padding: 16px 20px 28px;
   }
-
-  .hero-glow {
-    position: absolute;
-    top: 20%;
-    right: -10%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(74,240,196,0.06) 0%, transparent 70%);
-    pointer-events: none;
+  .summary-text { flex: 999 1 520px; min-width: 0; }
+  .summary-text .lbl { margin-bottom: 10px; }
+  .summary-text p:last-child { max-width: 680px; font-size: 18px; text-wrap: pretty; }
+  .summary-text strong { font-weight: 800; }
+  .ctas { flex: 1 1 280px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 15px; font-weight: 600; }
+  .btn {
+    flex: 1 1 auto; display: inline-flex; justify-content: center; align-items: center;
+    min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); text-decoration: none;
   }
+  .btn-solid { background: var(--ink); color: var(--sheet); }
+  .btn:hover { background: var(--stamp); border-color: var(--stamp); color: var(--sheet); }
 
-  .hero-content {
-    position: relative;
-    max-width: 900px;
-  }
+  /* ── APPROACH ── */
+  .approach .field { flex: 1 1 440px; padding: 14px 20px 22px; }
+  .approach .lbl { margin-bottom: 10px; }
+  .remarks { border-top: 1px solid var(--ink); padding: 14px 20px 26px; }
+  .remarks .lbl { margin-bottom: 10px; }
+  .remarks-text { max-width: 900px; font-family: var(--typed); font-size: 21px; line-height: 1.5; }
 
-  .hero-label {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
+  /* ── PROJECT RECORDS ── */
+  .rec { border-bottom: 1px solid var(--ink); }
+  .rec:last-child { border-bottom: none; }
+  .rec-head { border-bottom: 1px solid var(--rule); }
+  .rec-left { flex: 999 1 520px; min-width: 0; display: flex; flex-wrap: wrap; gap: 1px; }
+  .rec-left .field, .rec-head > .field { padding: 12px 20px; }
+  .rec-left .f-num { flex: 1 1 150px; }
+  .rec-left .f-proj { flex: 999 1 300px; }
+  .rec .lbl { margin-bottom: 4px; }
+  .rec-num { font-family: var(--typed); font-size: 18px; font-weight: 700; color: var(--stamp); }
+  .rec h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .rec-type { font-family: var(--typed); font-size: 18px; }
+  .rec-side, .rec-head > .field { flex: 1 1 340px; min-width: 0; }
+  .rec-main { flex: 999 1 520px; padding: 12px 20px 22px; }
+  .rec-main .lbl { margin-bottom: 8px; }
+  .rec-side { display: flex; flex-direction: column; gap: 1px; }
+  .rec-side .field { flex: 1 1 0%; padding: 12px 20px; }
+  .rec-side .field.ref { flex: 0 1 auto; padding-bottom: 16px; }
+  .rec-side .lbl { margin-bottom: 6px; }
+  .figures { font-family: var(--typed); font-size: 16px; line-height: 1.7; white-space: pre; }
+  .stack, .ref a { font-family: var(--typed); font-size: 15px; }
+  .ref a { overflow-wrap: anywhere; }
 
-  .hero-label::before {
-    content: '';
-    display: inline-block;
-    width: 32px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  .hero-name {
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    margin-bottom: 0.25rem;
-  }
-
-  .hero-name .accent-word {
-    color: var(--accent);
-    display: block;
-  }
-
-  .hero-title {
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    margin-top: 1.5rem;
-    margin-bottom: 1.75rem;
-    text-transform: uppercase;
-  }
-
-  .hero-summary {
-    font-size: 1.05rem;
-    color: var(--muted2);
-    max-width: 560px;
-    line-height: 1.75;
-    margin-bottom: 2.5rem;
-  }
-
-  .hero-summary strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .hero-ctas {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--bg);
-    background: var(--accent);
-    border: none;
-    padding: 0.85rem 2rem;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
-
-  .btn-ghost {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted2);
-    background: transparent;
-    border: 1px solid var(--border2);
-    padding: 0.85rem 2rem;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: border-color 0.2s, color 0.2s, transform 0.15s;
-  }
-
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-
-  .hero-scroll {
-    position: absolute;
-    bottom: 2.5rem;
-    left: 3rem;
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    color: var(--muted);
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .hero-scroll::after {
-    content: '';
-    display: block;
-    width: 48px;
-    height: 1px;
-    background: var(--muted);
-    animation: scrollline 2s ease-in-out infinite;
-  }
-
-  @keyframes scrollline {
-    0%, 100% { opacity: 0.3; transform: scaleX(0.5); }
-    50% { opacity: 1; transform: scaleX(1); }
-  }
-
-  /* ── SKILLS STRIP ── */
-  .skills-strip {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--bg2);
-    overflow: hidden;
-    position: relative;
-  }
-
-  .skills-strip-inner {
-    display: flex;
-    flex-wrap: wrap;
-    padding: 0 3rem;
-    gap: 0;
-  }
-
-  .skill-chip {
-    flex: 1 1 auto;
-    min-width: max-content;
-    padding: 1.25rem 1.5rem;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid transparent;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .skill-chip:last-child { border-right: none; }
-
-  .skill-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .skill-chip-text {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted2);
-    white-space: nowrap;
-  }
-
-  /* ── SECTION SHARED ── */
-  section {
-    position: relative;
-    padding: 6rem 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .section-label {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .section-label::before {
-    content: '';
-    display: inline-block;
-    width: 24px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  .section-title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 3.5rem;
-    color: var(--text);
-  }
-
-  /* ── PROJECTS ── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .project-card {
-    background: var(--bg);
-    padding: 2.5rem;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.25s;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .project-card:hover { background: var(--bg2); }
-
-  .project-card.featured {
-    grid-column: span 2;
-    background: var(--bg2);
-  }
-
-  .project-card.featured:hover { background: var(--bg3); }
-
-  .project-num {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    color: var(--accent);
-    margin-bottom: 1.25rem;
-  }
-
-  .project-name {
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 0.25rem;
-  }
-
-  .project-sub {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--muted);
-    margin-bottom: 1.25rem;
-    letter-spacing: 0.05em;
-  }
-
-  .project-desc {
-    font-size: 0.9rem;
-    color: var(--muted2);
-    line-height: 1.7;
-    flex: 1;
-    margin-bottom: 1.75rem;
-  }
-
-  .project-desc strong { color: var(--text); font-weight: 600; }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .tag {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    padding: 0.3rem 0.6rem;
-    border: 1px solid var(--border2);
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  .tag.accent { border-color: var(--accent-dim); color: var(--accent); }
-
-  .project-link {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: gap 0.2s;
-    align-self: flex-start;
-    margin-top: auto;
-  }
-
-  .project-link:hover { gap: 0.7rem; }
-
-  .project-accent-bar {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-
-  .project-card:hover .project-accent-bar { transform: scaleX(1); }
-
-  /* featured layout */
-  .featured-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .featured-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 1rem;
-  }
-
-  .stat-box {
-    background: var(--bg3);
-    padding: 1.25rem;
-  }
-
-  .stat-num {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-
-  .stat-label {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  /* ── SKILLS SECTION ── */
-  .skills-section { background: var(--bg2); }
-
-  .skills-section section { max-width: 1200px; }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .skill-block {
-    background: var(--bg2);
-    padding: 2rem;
-  }
-
-  .skill-block-title {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .skill-block-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border2);
-  }
-
-  .skill-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .skill-list li {
-    font-size: 0.88rem;
-    color: var(--muted2);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .skill-list li::before {
-    content: '';
-    display: inline-block;
-    width: 4px;
-    height: 4px;
-    background: var(--border2);
-    flex-shrink: 0;
+  /* ── CAPABILITIES CHECKLIST ── */
+  .checklist .field { padding: 14px 20px 22px; font-size: 16px; }
+  .checklist h3 { margin-bottom: 12px; }
+  .checklist ul { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .checklist li { display: flex; gap: 12px; }
+  .cb {
+    flex: 0 0 auto; display: inline-grid; place-items: center;
+    width: 15px; height: 15px; margin-top: 5px; border: 1.5px solid var(--ink);
+    font-family: var(--typed); font-weight: 700; font-size: 13px; line-height: 1;
   }
 
   /* ── CONTACT ── */
-  .contact-wrap {
-    border: 1px solid var(--border);
-    background: var(--bg2);
-    padding: 3.5rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
+  .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; padding: 32px 20px 36px; }
+  .contact-main { flex: 999 1 480px; min-width: 0; }
+  .contact h2 { font-weight: 900; font-size: clamp(36px, 5vw, 64px); line-height: 0.98; letter-spacing: -0.04em; }
+  .contact-sub { margin: 18px 0 24px; max-width: 580px; text-wrap: pretty; }
+  .contact-links { display: flex; flex-direction: column; max-width: 520px; border-top: 1px solid var(--rule); font-size: 16px; }
+  .contact-links a {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 12px 0; border-bottom: 1px solid var(--rule); text-decoration: none;
+  }
+  .contact-links .lbl { margin: 0; padding-top: 3px; }
+  .contact-links .val { font-family: var(--typed); text-decoration: underline; text-underline-offset: 3px; }
+  .stamp-wrap { flex: 1 1 260px; display: flex; justify-content: center; padding: 20px 0; }
+  .stamp {
+    transform: rotate(-7deg); border: 4px double var(--stamp); color: var(--stamp);
+    padding: 14px 22px; font-weight: 900; font-size: 22px; line-height: 1.15;
+    letter-spacing: 0.1em; text-transform: uppercase; text-align: center;
+  }
+  .stamp span { font-size: 13px; letter-spacing: 0.2em; font-weight: 800; }
+
+  /* ── FOOTER ── */
+  footer { margin-top: 56px; border-top: 1px solid var(--rule); }
+  .footer-inner {
+    max-width: 1296px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 28px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+    font-family: var(--typed); font-size: 14px; color: var(--ink-2);
   }
 
-  .contact-heading {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+  /* ── PAGE TRANSITION ── */
+  #page-transition {
+    position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+    display: grid; grid-template-columns: repeat(6, 1fr);
   }
+  .pt-slice { background: var(--ink); transform: scaleY(0); transform-origin: top; }
+  .js .pt-slice { transform: scaleY(1); }
 
-  .contact-heading .dim { color: var(--muted); }
-
-  .contact-sub {
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    color: var(--muted2);
-    line-height: 1.7;
+  @media (max-width: 520px) {
+    .tabs { gap: 4px; font-size: 13px; }
+    .tab { padding: 8px 12px; }
+    .tab-home { padding: 10px 14px 9px; }
   }
-
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
-    color: var(--text);
-  }
-
-  .contact-link:hover { border-color: var(--accent); background: var(--bg3); }
-
-  .contact-link-icon {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    text-transform: uppercase;
-    min-width: 52px;
-  }
-
-  .contact-link-val {
-    font-size: 0.9rem;
-    color: var(--muted2);
-  }
-
-  .contact-link-arrow {
-    margin-left: auto;
-    color: var(--muted);
-    font-size: 1rem;
-    transition: transform 0.2s, color 0.2s;
-  }
-
-  .contact-link:hover .contact-link-arrow { transform: translateX(4px); color: var(--accent); }
-
-  /* ── FOOTER (index-specific; base footer/.footer-copy are in styles.css) ── */
-  .footer-status {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  /* ── DIVIDER ── */
-  .full-divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0;
-  }
-
-  /* ── ANIMATE IN ── */
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .fade-up.visible { opacity: 1; transform: translateY(0); }
-  .fade-up:nth-child(2) { transition-delay: 0.1s; }
-  .fade-up:nth-child(3) { transition-delay: 0.2s; }
-  .fade-up:nth-child(4) { transition-delay: 0.3s; }
-
-  /* PAGE TRANSITION OVERLAY (index-specific timing; shell is in styles.css) */
-  .pt-slice {
-    transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .pt-slice:nth-child(1) { transition-delay: 0.00s; }
-  .pt-slice:nth-child(2) { transition-delay: 0.06s; }
-  .pt-slice:nth-child(3) { transition-delay: 0.12s; }
-  .pt-slice:nth-child(4) { transition-delay: 0.18s; }
-  .pt-slice:nth-child(5) { transition-delay: 0.24s; }
-  .pt-slice:nth-child(6) { transition-delay: 0.30s; }
-  #page-transition.leaving .pt-slice  { transform: scaleY(1); transform-origin: top; }
-  #page-transition.gone .pt-slice     { transform: scaleY(0); transform-origin: bottom; }
-
-  @media (max-width: 900px) {
-    /* NAV, footer shared breakpoint rules live in styles.css */
-
-    /* HERO */
-    .hero { padding: 0; padding-top: 64px; padding-bottom: 5rem; }
-    .hero-inner { padding: 0 1.25rem; }
-    .hero-name { font-size: 2.75rem; }
-    .hero-summary { font-size: 0.95rem; }
-
-    /* CTAs — stack vertically, full width, clear of scroll indicator */
-    .hero-ctas {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 3.5rem;
-    }
-    .btn-primary, .btn-ghost {
-      width: 100%;
-      justify-content: center;
-    }
-
-    /* Scroll indicator — static position so it sits below CTAs naturally */
-    .hero-scroll {
-      position: static;
-      margin-top: 0.5rem;
-    }
-
-    /* SKILLS STRIP — single column */
-    .skills-strip-inner {
-      flex-direction: column;
-      padding: 0;
-    }
-    .skill-chip {
-      border-right: none;
-      border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.25rem;
-    }
-    .skill-chip:last-child { border-bottom: none; }
-
-    /* SECTIONS */
-    section { padding: 3.5rem 1.25rem; }
-
-    /* ADVISORY GRID — single column */
-    .advisory-grid { grid-template-columns: 1fr !important; }
-    .advisory-section { padding: 3rem 1.25rem !important; }
-
-    /* PROJECTS */
-    .projects-grid { grid-template-columns: 1fr; }
-    .project-card.featured { grid-column: span 1; }
-    .featured-inner { grid-template-columns: 1fr; gap: 1.5rem; }
-
-    /* SKILLS BLOCKS */
-    .skills-grid { grid-template-columns: 1fr; }
-
-    /* CONTACT */
-    .contact-wrap { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 480px) {
-    /* Extra small — nav text-link hiding is in styles.css */
-    .hero-name { font-size: 2.2rem; }
-    .hero-title { font-size: 0.72rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #page-transition { display: none; }
   }
 </style>
 </head>
 <body>
 
 <!-- PAGE TRANSITION OVERLAY -->
-<div id="page-transition">
+<div id="page-transition" aria-hidden="true">
   <div class="pt-slice"></div>
   <div class="pt-slice"></div>
   <div class="pt-slice"></div>
@@ -677,457 +224,256 @@
   <div class="pt-slice"></div>
 </div>
 
+<div class="wrap">
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#top">ZAYETS <span>// portfolio</span></a>
-  <ul class="nav-links">
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="resume.html">Resume</a></li>
-    <li><a href="https://github.com/7a6179657473" target="_blank" rel="noopener"><span class="nav-github-text">GitHub ↗</span><span class="nav-github-short">GH ↗</span><span class="sr-only"> (opens in new tab)</span></a></li>
-  </ul>
+<nav class="tabs" aria-label="Sections">
+  <a class="tab-home" href="#top">ZAYETS</a>
+  <a class="tab" href="#approach">Approach</a>
+  <a class="tab" href="#work">Work</a>
+  <a class="tab" href="#capabilities">Capabilities</a>
+  <a class="tab" href="#contact">Contact</a>
+  <a class="tab" href="resume.html">Resume</a>
+  <a class="tab" href="https://github.com/7a6179657473" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
 </nav>
 
+<main id="top">
+
 <!-- HERO -->
-<div class="hero" id="top">
-  <div class="hero-grid-bg"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-inner">
-  <div class="hero-content">
-    <p class="hero-label">Security Management · Policy · Advisory</p>
-    <h1 class="hero-name">
-      Security
-      <span class="accent-word">Starts Here.</span>
-    </h1>
-    <p class="hero-title">Security Advisor · Policy Development · Risk Management</p>
-    <p class="hero-summary">
-      Security professional who translates technical risk into
-      terms a business owner can act on. From disaster recovery planning and asset governance
-      to policy development and vendor compliance, helping organizations understand
-      what they own, what's exposed, and what to do about it.
-      Former U.S. Marine. Freelance consultant. The person who explains why
-      <strong>MFA isn't optional</strong>, and makes it stick.
-    </p>
-    <div class="hero-ctas">
-      <a href="#projects" class="btn-primary">View Projects →</a>
-      <a href="resume.html" class="btn-ghost">Resume</a>
-      <a href="https://github.com/7a6179657473" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗<span class="sr-only"> (opens in new tab)</span></a>
-    </div>
+<section class="sheet">
+  <div class="strip">
+    <span>Security management, policy and advisory</span>
+    <span class="rev">Rev. 1.0.8</span>
   </div>
+  <div class="subject">
+    <p class="lbl">1. Subject</p>
+    <h1>Security starts here.</h1>
   </div>
-  <div class="hero-scroll">Scroll</div>
-</div>
-
-<!-- SKILLS STRIP -->
-<div class="skills-strip">
-  <div class="skills-strip-inner">
-    <div class="skill-chip"><div class="skill-dot"></div><span class="skill-chip-text">Security Policy Development</span></div>
-    <div class="skill-chip"><div class="skill-dot"></div><span class="skill-chip-text">Disaster Recovery Planning</span></div>
-    <div class="skill-chip"><div class="skill-dot"></div><span class="skill-chip-text">Asset Identification & Tracking</span></div>
-    <div class="skill-chip"><div class="skill-dot"></div><span class="skill-chip-text">Risk Assessment</span></div>
-    <div class="skill-chip"><div class="skill-dot"></div><span class="skill-chip-text">NIST CSF / MITRE ATT&CK</span></div>
-    <div class="skill-chip"><div class="skill-dot"></div><span class="skill-chip-text">Vulnerability Assessment</span></div>
-    <div class="skill-chip"><div class="skill-dot"></div><span class="skill-chip-text">Security Consulting</span></div>
+  <div class="fields hero-fields">
+    <div class="field"><p class="lbl">2. Role</p><p class="hero-value">Security advisor. Policy development. Risk management.</p></div>
+    <div class="field"><p class="lbl">3. Service</p><p class="hero-value">Former U.S. Marine</p></div>
+    <div class="field"><p class="lbl">4. Status</p><p class="hero-value status">Available for engagements</p></div>
   </div>
-</div>
-
-<!-- ADVISORY PHILOSOPHY -->
-<div style="background: var(--bg2); border-bottom: 1px solid var(--border);">
-<section class="advisory-section" style="padding: 5rem 3rem;">
-  <p class="section-label">Approach</p>
-  <h2 class="section-title" style="margin-bottom: 2rem;">Security you can actually explain<br><span style="color: var(--muted); font-size: 0.65em; font-weight: 600; letter-spacing: -0.01em;">to the person signing the checks.</span></h2>
-
-  <div class="advisory-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 3rem;">
-
-    <div style="background: var(--bg); padding: 2rem 2.25rem;">
-      <p style="font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem;">The first conversation</p>
-      <p style="font-size: 0.92rem; color: var(--muted2); line-height: 1.75;">
-        Most small businesses don't have a security policy. Not a bad one: <strong style="color: var(--text);">none at all.</strong>
-        They don't know which laptops have EDR installed, whether those endpoints are pulling updates,
-        or what happens to their data when an employee walks out the door.
-        The first step is understanding what you already have, before buying any software.
-      </p>
+  <div class="summary">
+    <div class="summary-text">
+      <p class="lbl">5. Summary</p>
+      <p>Security professional who translates technical risk into terms a business owner can act on. From disaster recovery planning and asset governance to policy development and vendor compliance, helping organizations understand what they own, what's exposed, and what to do about it. Former U.S. Marine. Freelance consultant. The person who explains why <strong>MFA isn't optional</strong>, and makes it stick.</p>
     </div>
-
-    <div style="background: var(--bg); padding: 2rem 2.25rem;">
-      <p style="font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem;">Asset identification</p>
-      <p style="font-size: 0.92rem; color: var(--muted2); line-height: 1.75;">
-        You can't protect what you can't see. <strong style="color: var(--text);">Asset identification</strong> is a business
-        exercise as much as a technical one. Which employee is using which device? Is that device managed?
-        Does it meet the policy you haven't written yet? These are the questions that
-        determine your attack surface.
-      </p>
-    </div>
-
-    <div style="background: var(--bg); padding: 2rem 2.25rem;">
-      <p style="font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem;">Disaster recovery planning</p>
-      <p style="font-size: 0.92rem; color: var(--muted2); line-height: 1.75;">
-        Most businesses will face some sort of breach eventually. <strong style="color: var(--text);">A DRP answers the question your team will ask at 2am</strong>
-        when something goes wrong: what do we do right now? Who calls who?
-        What systems get isolated, what gets preserved, and how do we get back online
-        without making things worse?
-      </p>
-    </div>
-
-    <div style="background: var(--bg); padding: 2rem 2.25rem;">
-      <p style="font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem;">Proportional security</p>
-      <p style="font-size: 0.92rem; color: var(--muted2); line-height: 1.75;">
-        Full enterprise security implementation is expensive. <strong style="color: var(--text);">Good baseline security isn't.</strong>
-        MFA, a written policy, a documented asset list, and a recovery plan
-        isn't exciting. But they are the difference between a bad day
-        and a business-ending event. That's the conversation to start with.
-      </p>
-    </div>
-
-  </div>
-
-  <div style="border: 1px solid var(--border2); background: var(--accent-dim); padding: 1.75rem 2rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 260px;">
-      <p style="font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;">The goal</p>
-      <p style="font-size: 0.95rem; color: var(--text); line-height: 1.7;">
-        If I can walk out of a meeting having convinced a business owner that MFA alone will likely save everything they've built,
-        that's a productive day.
-      </p>
-    </div>
-    <a href="resume.html" style="font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 0.85rem 1.75rem; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: background 0.2s;">View Full Resume →</a>
-  </div>
-
-</section>
-</div>
-
-
-<!-- PROJECTS -->
-<div id="projects">
-<section>
-  <p class="section-label">Work</p>
-  <h2 class="section-title">Projects & Advisory</h2>
-
-  <div class="projects-grid">
-
-    <!-- FEATURED: Bug Bounty Monitor -->
-    <div class="project-card featured fade-up">
-      <div class="project-accent-bar"></div>
-      <div class="featured-inner">
-        <div>
-          <p class="project-num">01 — Featured</p>
-          <h3 class="project-name">H1 Hactivity Monitor</h3>
-          <p class="project-sub">Bug Bounty Recon Pipeline</p>
-          <p class="project-desc">
-            A two-tool Python recon suite built for continuous bug bounty operations.
-            The <strong>H1 Hactivity Monitor</strong> polls the HackerOne API in real time,
-            surfacing newly disclosed vulnerability reports as they go public.
-            Extended into a full automated recon pipeline: subfinder enumerates
-            subdomains, httpx probes live hosts, and ProjectDiscovery notify pushes
-            categorized asset-change alerts to Slack, on a 4-hour systemd timer
-            with a 24-hour rescan gate.
-            Diffs results against saved baselines to surface only what changed:
-            new subdomains, services appearing or disappearing, scope shifts.
-          </p>
-          <p class="project-desc">
-            Built for reliability: flock-based locking prevents overlapping runs,
-            automatic state archiving preserves baseline history, and the systemd unit
-            applies filesystem sandboxing and privilege restrictions to minimize attack
-            surface on the host itself.
-          </p>
-          <div class="project-tags">
-            <span class="tag accent">Python</span>
-            <span class="tag accent">Bash</span>
-            <span class="tag">HackerOne API</span>
-            <span class="tag">subfinder</span>
-            <span class="tag">httpx</span>
-            <span class="tag">systemd</span>
-            <span class="tag">Slack Notify</span>
-            <span class="tag">Security Automation</span>
-          </div>
-          <a href="https://github.com/7a6179657473/H1_HACTIVITY_MONITOR" target="_blank" rel="noopener" class="project-link">View on GitHub →<span class="sr-only"> (opens in new tab)</span></a>
-        </div>
-        <div>
-          <div class="featured-stats">
-            <div class="stat-box">
-              <div class="stat-num">4h</div>
-              <div class="stat-label">Timer interval</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">2</div>
-              <div class="stat-label">Integrated tools</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">∞</div>
-              <div class="stat-label">Targets monitored</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">0</div>
-              <div class="stat-label">Overlap runs</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Seenya -->
-    <div class="project-card fade-up">
-      <div class="project-accent-bar"></div>
-      <p class="project-num">02</p>
-      <h3 class="project-name">Seenya</h3>
-      <p class="project-sub">Wireless Device Detection Platform</p>
-      <p class="project-desc">
-        Full-stack wireless MAC address scanner and monitoring platform.
-        Python Flask backend uses <strong>Scapy</strong> for real-time packet capture;
-        Angular Material frontend delivers a live device feed via WebSocket.
-        Performs OUI-based device type identification, tracks signal strength,
-        packet counts, and first/last-seen timestamps, building a persistent
-        picture of every device within wireless range.
-      </p>
-      <p class="project-desc">
-        Designed with a phased roadmap: database logging and alerting on unknown
-        devices in Phase 2, with hardware deployment to <strong>Hak5 Pineapple</strong> and
-        Raspberry Pi in Phase 4.
-      </p>
-      <div class="project-tags">
-        <span class="tag accent">Python</span>
-        <span class="tag accent">Scapy</span>
-        <span class="tag">Flask</span>
-        <span class="tag">Angular</span>
-        <span class="tag">WebSocket</span>
-        <span class="tag">OUI Lookup</span>
-        <span class="tag">Wireless Security</span>
-      </div>
-      <a href="https://github.com/7a6179657473/Seenya" target="_blank" rel="noopener" class="project-link">View on GitHub →<span class="sr-only"> (opens in new tab)</span></a>
-    </div>
-
-    <!-- AI Pipeline -->
-    <div class="project-card fade-up">
-      <div class="project-accent-bar"></div>
-      <p class="project-num">03</p>
-      <h3 class="project-name">AI Image Generation Pipeline</h3>
-      <p class="project-sub">Commissioned · Docker · FLUX.1 Dev · ControlNet</p>
-      <p class="project-desc">
-        Commissioned by two business owners launching an e-commerce store
-        to deliver product-catalog imagery, as sole project manager and hands-on operator
-        across a multi-phase pipeline. Manually deployed and operated a
-        Dockerized environment on an RTX 5080,
-        resolving 31 documented build and training errors. Iterated across eight LoRA
-        versions and three model architectures before a strategic pivot to
-        <strong>FLUX.1 Dev</strong> via ComfyUI and ai-toolkit, then layered
-        <strong>FLUX Canny ControlNet</strong> as a hard geometric constraint and a
-        parametric template for exact on-demand dimensions, resulting in thousands of generations with hundreds of quality production images.
-      </p>
-      <div class="project-tags">
-        <span class="tag accent">Python</span>
-        <span class="tag accent">Docker</span>
-        <span class="tag">FLUX.1 Dev</span>
-        <span class="tag">ControlNet</span>
-        <span class="tag">Kohya_ss</span>
-        <span class="tag">ComfyUI</span>
-        <span class="tag">PyTorch</span>
-        <span class="tag">CUDA 12.8</span>
-        <span class="tag">rembg</span>
-      </div>
-      <a href="https://github.com/7a6179657473" target="_blank" rel="noopener" class="project-link">View Profile →<span class="sr-only"> (opens in new tab)</span></a>
-    </div>
-
-
-    <!-- FEATURED: Bug Bounty Ops Lifecycle -->
-    <div class="project-card featured fade-up">
-      <div class="project-accent-bar"></div>
-      <div class="featured-inner">
-        <div>
-          <p class="project-num">04</p>
-          <h3 class="project-name">Bug Bounty Ops Lifecycle</h3>
-          <p class="project-sub">Alert Routing · Human-Gated Triage · Slack</p>
-          <p class="project-desc">
-            The operating design behind the recon stack: how local monitors hand
-            alerts to Slack, and how a finding moves from an automated alert to a
-            submitted report. Monitors on a Linux workstation only detect change.
-            Triage, validation, and report drafting happen in Slack with Claude,
-            backed by Claude Code for recon and scope checks. No script can post to
-            <strong>#reports</strong>; a finding gets there only after clearing a
-            7-question gate and four validation checks, which keeps N/A submissions
-            out and protects the validity ratio.
-          </p>
-          <p class="project-desc">
-            Fixed an alert-quality problem at its source. Passive subfinder results
-            vary from run to run, so hosts flapped between "removed" and "new"
-            indefinitely. Removed-only alerts were first rerouted to a no-mention
-            profile so the triage bot stayed quiet, then baselines were changed to
-            promote the union of old and new results, so only genuinely new assets
-            alert. New targets are seeded from prior manual recon before their first
-            scan, so hosts already reviewed by hand are never re-reported.
-          </p>
-          <div class="project-tags">
-            <span class="tag accent">Bash</span>
-            <span class="tag accent">Slack</span>
-            <span class="tag">ProjectDiscovery notify</span>
-            <span class="tag">systemd</span>
-            <span class="tag">cron</span>
-            <span class="tag">subfinder</span>
-            <span class="tag">Claude Code</span>
-            <span class="tag">Alert Engineering</span>
-          </div>
-          <a href="https://github.com/7a6179657473" target="_blank" rel="noopener" class="project-link">View Profile →<span class="sr-only"> (opens in new tab)</span></a>
-        </div>
-        <div>
-          <div class="featured-stats">
-            <div class="stat-box">
-              <div class="stat-num">5</div>
-              <div class="stat-label">Slack channels</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">11</div>
-              <div class="stat-label">Validation checks</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">3</div>
-              <div class="stat-label">Feeds monitored</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">0</div>
-              <div class="stat-label">Auto-posted reports</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-</div>
-
-<hr class="full-divider">
-
-<!-- SKILLS -->
-<div class="skills-section" id="skills">
-<section>
-  <p class="section-label">Expertise</p>
-  <h2 class="section-title">Skills & Domains</h2>
-  <div class="skills-grid">
-    <div class="skill-block">
-      <p class="skill-block-title">Security Management</p>
-      <ul class="skill-list">
-        <li>Policy Development & Documentation</li>
-        <li>Disaster Recovery Planning</li>
-        <li>Asset Identification & Inventory</li>
-        <li>Security Awareness Communication</li>
-        <li>Vendor & Compliance Review</li>
-      </ul>
-    </div>
-    <div class="skill-block">
-      <p class="skill-block-title">Risk & Assessment</p>
-      <ul class="skill-list">
-        <li>Vulnerability Assessment</li>
-        <li>Threat Modeling</li>
-        <li>Digital Footprint Analysis</li>
-        <li>Security Auditing</li>
-        <li>Incident Response Planning</li>
-      </ul>
-    </div>
-    <div class="skill-block">
-      <p class="skill-block-title">Frameworks & Standards</p>
-      <ul class="skill-list">
-        <li>NIST CSF</li>
-        <li>MITRE ATT&amp;CK</li>
-        <li>OWASP</li>
-        <li>SOP Development</li>
-        <li>Regulatory Compliance</li>
-      </ul>
-    </div>
-    <div class="skill-block">
-      <p class="skill-block-title">Industry baseline Tools</p>
-      <ul class="skill-list">
-        <li>Burp Suite · Metasploit</li>
-        <li>Hashcat · Scapy</li>
-        <li>Python · PowerShell · Bash</li>
-        <li>Docker · Linux · WSL2</li>
-      </ul>
-    </div>
-    <div class="skill-block">
-      <p class="skill-block-title">Operations & Admin</p>
-      <ul class="skill-list">
-        <li>Project Management (Sole PM)</li>
-        <li>Contractor Coordination</li>
-        <li>Procurement & Budget Oversight</li>
-        <li>Reporting & Documentation</li>
-      </ul>
-    </div>
-    <div class="skill-block">
-      <p class="skill-block-title">Security Research</p>
-      <ul class="skill-list">
-        <li>Coordinated Disclosure (VDP)</li>
-        <li>XSS — Reflected &amp; Stored</li>
-        <li>PII Exposure Findings</li>
-        <li>DB-Credential Disclosure</li>
-        <li>HackerOne · Bugcrowd</li>
-      </ul>
+    <div class="ctas">
+      <a class="btn btn-solid" href="#work">Open the project files</a>
+      <a class="btn" href="resume.html">Resume</a>
     </div>
   </div>
 </section>
-</div>
 
-<hr class="full-divider">
+<!-- APPROACH -->
+<section class="section approach" id="approach">
+  <div class="sec-tab-row"><span class="sec-tab">Approach</span></div>
+  <div class="sheet">
+    <div class="sheet-head"><h2 class="sheet-title">Security you can explain to the person signing the checks.</h2></div>
+    <div class="fields">
+      <div class="field"><p class="lbl">6a. The first conversation</p><p class="field-text">Most small businesses don't have a security policy. Not a bad one: <strong>none at all.</strong> They don't know which laptops have EDR installed, whether those endpoints are pulling updates, or what happens to their data when an employee walks out the door. The first step is understanding what you already have, before buying any software.</p></div>
+      <div class="field"><p class="lbl">6b. Asset identification</p><p class="field-text">You can't protect what you can't see. <strong>Asset identification</strong> is a business exercise as much as a technical one. Which employee is using which device? Is that device managed? Does it meet the policy you haven't written yet? These are the questions that determine your attack surface.</p></div>
+      <div class="field"><p class="lbl">6c. Disaster recovery planning</p><p class="field-text">Most businesses will face some sort of breach eventually. <strong>A DRP answers the question your team will ask at 2am</strong> when something goes wrong: what do we do right now? Who calls who? What systems get isolated, what gets preserved, and how do we get back online without making things worse?</p></div>
+      <div class="field"><p class="lbl">6d. Proportional security</p><p class="field-text">Full enterprise security implementation is expensive. <strong>Good baseline security isn't.</strong> MFA, a written policy, a documented asset list, and a recovery plan isn't exciting. But they are the difference between a bad day and a business-ending event. That's the conversation to start with.</p></div>
+    </div>
+    <div class="remarks">
+      <p class="lbl">7. Remarks</p>
+      <p class="remarks-text">If I can walk out of a meeting having convinced a business owner that MFA alone will likely save everything they've built, that's a productive day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="sec-tab-row"><span class="sec-tab">Work</span></div>
+  <div class="sheet">
+    <div class="sheet-head"><h2 class="sheet-title">Projects and advisory</h2></div>
+
+    <article class="rec">
+      <div class="fields rec-head">
+        <div class="rec-left">
+          <div class="field f-num"><p class="lbl">Record</p><p class="rec-num">01 of 04</p></div>
+          <div class="field f-proj"><p class="lbl">Project</p><h3>H1 Hactivity Monitor</h3></div>
+        </div>
+        <div class="field"><p class="lbl">Type</p><p class="rec-type">Bug bounty recon pipeline</p></div>
+      </div>
+      <div class="fields">
+        <div class="field rec-main">
+          <p class="lbl">Description</p>
+          <p class="field-text">A two-tool Python recon suite built for continuous bug bounty operations. The <strong>H1 Hactivity Monitor</strong> polls the HackerOne API in real time, surfacing newly disclosed vulnerability reports as they go public. Extended into a full automated recon pipeline: subfinder enumerates subdomains, httpx probes live hosts, and ProjectDiscovery notify pushes categorized asset-change alerts to Slack, on a 4-hour systemd timer with a 24-hour rescan gate. Diffs results against saved baselines to surface only what changed: new subdomains, services appearing or disappearing, scope shifts.</p>
+          <p class="field-text">Built for reliability: flock-based locking prevents overlapping runs, automatic state archiving preserves baseline history, and the systemd unit applies filesystem sandboxing and privilege restrictions to minimize attack surface on the host itself.</p>
+        </div>
+        <div class="rec-side">
+          <div class="field"><p class="lbl">Figures</p><p class="figures">Timer interval .... 4 h
+Integrated tools .. 2
+Overlap runs ...... 0</p></div>
+          <div class="field"><p class="lbl">Stack</p><p class="stack">Python, Bash, HackerOne API, subfinder, httpx, systemd, Slack notify</p></div>
+          <div class="field ref"><p class="lbl">Reference</p><a href="https://github.com/7a6179657473/H1_HACTIVITY_MONITOR" target="_blank" rel="noopener">7a6179657473/H1_HACTIVITY_MONITOR<span class="sr-only"> (opens in new tab)</span></a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rec">
+      <div class="fields rec-head">
+        <div class="rec-left">
+          <div class="field f-num"><p class="lbl">Record</p><p class="rec-num">02 of 04</p></div>
+          <div class="field f-proj"><p class="lbl">Project</p><h3>Seenya</h3></div>
+        </div>
+        <div class="field"><p class="lbl">Type</p><p class="rec-type">Wireless device detection platform</p></div>
+      </div>
+      <div class="fields">
+        <div class="field rec-main">
+          <p class="lbl">Description</p>
+          <p class="field-text">Full-stack wireless MAC address scanner and monitoring platform. Python Flask backend uses <strong>Scapy</strong> for real-time packet capture; Angular Material frontend delivers a live device feed via WebSocket. Performs OUI-based device type identification, tracks signal strength, packet counts, and first/last-seen timestamps, building a persistent picture of every device within wireless range.</p>
+          <p class="field-text">Designed with a phased roadmap: database logging and alerting on unknown devices in Phase 2, with hardware deployment to <strong>Hak5 Pineapple</strong> and Raspberry Pi in Phase 4.</p>
+        </div>
+        <div class="rec-side">
+          <div class="field"><p class="lbl">Stack</p><p class="stack">Python, Scapy, Flask, Angular, WebSocket, OUI lookup</p></div>
+          <div class="field ref"><p class="lbl">Reference</p><a href="https://github.com/7a6179657473/Seenya" target="_blank" rel="noopener">github.com/7a6179657473/Seenya<span class="sr-only"> (opens in new tab)</span></a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rec">
+      <div class="fields rec-head">
+        <div class="rec-left">
+          <div class="field f-num"><p class="lbl">Record</p><p class="rec-num">03 of 04</p></div>
+          <div class="field f-proj"><p class="lbl">Project</p><h3>AI Image Generation Pipeline</h3></div>
+        </div>
+        <div class="field"><p class="lbl">Type</p><p class="rec-type">Commissioned. Docker, FLUX.1 Dev, ControlNet</p></div>
+      </div>
+      <div class="fields">
+        <div class="field rec-main">
+          <p class="lbl">Description</p>
+          <p class="field-text">Commissioned by two business owners launching an e-commerce store to deliver product-catalog imagery, as sole project manager and hands-on operator across a multi-phase pipeline. Manually deployed and operated a Dockerized environment on an RTX 5080, resolving 31 documented build and training errors. Iterated across eight LoRA versions and three model architectures before a strategic pivot to <strong>FLUX.1 Dev</strong> via ComfyUI and ai-toolkit, then layered <strong>FLUX Canny ControlNet</strong> as a hard geometric constraint and a parametric template for exact on-demand dimensions, resulting in thousands of generations with hundreds of quality production images.</p>
+        </div>
+        <div class="rec-side">
+          <div class="field"><p class="lbl">Stack</p><p class="stack">Python, Docker, FLUX.1 Dev, ControlNet, Kohya_ss, ComfyUI, PyTorch, CUDA 12.8, rembg</p></div>
+          <div class="field ref"><p class="lbl">Reference</p><a href="https://github.com/7a6179657473" target="_blank" rel="noopener">github.com/7a6179657473<span class="sr-only"> (opens in new tab)</span></a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rec">
+      <div class="fields rec-head">
+        <div class="rec-left">
+          <div class="field f-num"><p class="lbl">Record</p><p class="rec-num">04 of 04</p></div>
+          <div class="field f-proj"><p class="lbl">Project</p><h3>Bug Bounty Ops Lifecycle</h3></div>
+        </div>
+        <div class="field"><p class="lbl">Type</p><p class="rec-type">Alert routing, human-gated triage, Slack</p></div>
+      </div>
+      <div class="fields">
+        <div class="field rec-main">
+          <p class="lbl">Description</p>
+          <p class="field-text">The operating design behind the recon stack: how local monitors hand alerts to Slack, and how a finding moves from an automated alert to a submitted report. Monitors on a Linux workstation only detect change. Triage, validation, and report drafting happen in Slack with Claude, backed by Claude Code for recon and scope checks. No script can post to <strong>#reports</strong>; a finding gets there only after clearing a 7-question gate and four validation checks, which keeps N/A submissions out and protects the validity ratio.</p>
+          <p class="field-text">Fixed an alert-quality problem at its source. Passive subfinder results vary from run to run, so hosts flapped between "removed" and "new" indefinitely. Removed-only alerts were first rerouted to a no-mention profile so the triage bot stayed quiet, then baselines were changed to promote the union of old and new results, so only genuinely new assets alert. New targets are seeded from prior manual recon before their first scan, so hosts already reviewed by hand are never re-reported.</p>
+        </div>
+        <div class="rec-side">
+          <div class="field"><p class="lbl">Figures</p><p class="figures">Slack channels ...... 5
+Validation checks .. 11
+Feeds monitored ..... 3
+Auto-posted reports  0</p></div>
+          <div class="field"><p class="lbl">Stack</p><p class="stack">Bash, Slack, ProjectDiscovery notify, systemd, cron, subfinder, Claude Code</p></div>
+          <div class="field ref"><p class="lbl">Reference</p><a href="https://github.com/7a6179657473" target="_blank" rel="noopener">github.com/7a6179657473<span class="sr-only"> (opens in new tab)</span></a></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="section checklist" id="capabilities">
+  <div class="sec-tab-row"><span class="sec-tab">Capabilities</span></div>
+  <div class="sheet">
+    <div class="sheet-head"><h2 class="sheet-title">Skills and domains</h2></div>
+    <div class="fields">
+      <div class="field"><h3 class="lbl">8a. Security management</h3><ul>
+        <li><span class="cb" aria-hidden="true">X</span>Policy development and documentation</li>
+        <li><span class="cb" aria-hidden="true">X</span>Disaster recovery planning</li>
+        <li><span class="cb" aria-hidden="true">X</span>Asset identification and inventory</li>
+        <li><span class="cb" aria-hidden="true">X</span>Security awareness communication</li>
+        <li><span class="cb" aria-hidden="true">X</span>Vendor and compliance review</li>
+      </ul></div>
+      <div class="field"><h3 class="lbl">8b. Risk and assessment</h3><ul>
+        <li><span class="cb" aria-hidden="true">X</span>Vulnerability assessment</li>
+        <li><span class="cb" aria-hidden="true">X</span>Threat modeling</li>
+        <li><span class="cb" aria-hidden="true">X</span>Digital footprint analysis</li>
+        <li><span class="cb" aria-hidden="true">X</span>Security auditing</li>
+        <li><span class="cb" aria-hidden="true">X</span>Incident response planning</li>
+      </ul></div>
+      <div class="field"><h3 class="lbl">8c. Frameworks and standards</h3><ul>
+        <li><span class="cb" aria-hidden="true">X</span>NIST CSF</li>
+        <li><span class="cb" aria-hidden="true">X</span>MITRE ATT&amp;CK</li>
+        <li><span class="cb" aria-hidden="true">X</span>OWASP</li>
+        <li><span class="cb" aria-hidden="true">X</span>SOP development</li>
+        <li><span class="cb" aria-hidden="true">X</span>Regulatory compliance</li>
+      </ul></div>
+      <div class="field"><h3 class="lbl">8d. Industry baseline tools</h3><ul>
+        <li><span class="cb" aria-hidden="true">X</span>Burp Suite, Metasploit</li>
+        <li><span class="cb" aria-hidden="true">X</span>Hashcat, Scapy</li>
+        <li><span class="cb" aria-hidden="true">X</span>Python, PowerShell, Bash</li>
+        <li><span class="cb" aria-hidden="true">X</span>Docker, Linux, WSL2</li>
+      </ul></div>
+      <div class="field"><h3 class="lbl">8e. Operations and admin</h3><ul>
+        <li><span class="cb" aria-hidden="true">X</span>Project management (sole PM)</li>
+        <li><span class="cb" aria-hidden="true">X</span>Contractor coordination</li>
+        <li><span class="cb" aria-hidden="true">X</span>Procurement and budget oversight</li>
+        <li><span class="cb" aria-hidden="true">X</span>Reporting and documentation</li>
+      </ul></div>
+      <div class="field"><h3 class="lbl">8f. Security research</h3><ul>
+        <li><span class="cb" aria-hidden="true">X</span>Coordinated disclosure (VDP)</li>
+        <li><span class="cb" aria-hidden="true">X</span>XSS, reflected and stored</li>
+        <li><span class="cb" aria-hidden="true">X</span>PII exposure findings</li>
+        <li><span class="cb" aria-hidden="true">X</span>DB-credential disclosure</li>
+        <li><span class="cb" aria-hidden="true">X</span>HackerOne, Bugcrowd</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
 
 <!-- CONTACT -->
-<section>
-  <p class="section-label">Contact</p>
-  <div class="contact-wrap">
-    <div>
-      <h2 class="contact-heading">
-        Let's work<br>
-        <span class="dim">together.</span>
-      </h2>
-      <p class="contact-sub">
-        Available for security consulting, policy development,
-        disaster recovery planning, and security management advisory,
-        helping businesses take their first steps toward a defensible posture.
-      </p>
+<section class="section" id="contact">
+  <div class="sec-tab-row"><span class="sec-tab">Contact</span></div>
+  <div class="sheet contact">
+    <div class="contact-main">
+      <h2>Next step: a conversation.</h2>
+      <p class="contact-sub">Available for security consulting, policy development, disaster recovery planning, and security management advisory, helping businesses take their first steps toward a defensible posture.</p>
+      <div class="contact-links">
+        <a href="https://github.com/7a6179657473" target="_blank" rel="noopener"><span class="lbl">GitHub</span><span class="val">github.com/7a6179657473</span><span class="sr-only"> (opens in new tab)</span></a>
+        <a href="resume.html"><span class="lbl">Resume</span><span class="val">View full resume</span></a>
+      </div>
     </div>
-    <div class="contact-links">
-      <a href="https://github.com/7a6179657473" target="_blank" rel="noopener" class="contact-link">
-        <span class="contact-link-icon">GitHub</span>
-        <span class="contact-link-val">github.com/7a6179657473</span>
-        <span class="contact-link-arrow">→</span>
-        <span class="sr-only"> (opens in new tab)</span>
-      </a>
-      <a href="resume.html" class="contact-link">
-        <span class="contact-link-icon">Resume</span>
-        <span class="contact-link-val">View full resume</span>
-        <span class="contact-link-arrow">→</span>
-      </a>
+    <div class="stamp-wrap">
+      <p class="stamp">Available<br><span>for engagements</span></p>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+</main>
+</div>
+
 <footer>
-  <span class="footer-copy">© 2026 ZAYETS</span>
-  <div class="footer-status">
-    <div class="status-dot"></div>
-    Available for engagements
+  <div class="footer-inner">
+    <span>© 2026 ZAYETS</span>
+    <span>Rev. 1.0.8. File under: security advisory.</span>
   </div>
 </footer>
 
 <script>
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-  // Page transition
+  // Page transition (skipped entirely when the visitor prefers reduced motion)
   const overlay = document.getElementById('page-transition');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slices = overlay.querySelectorAll('.pt-slice');
 
   function transitionOut(href) {
     overlay.style.pointerEvents = 'all';
-    // reset slices to top origin + full height first
-    overlay.querySelectorAll('.pt-slice').forEach(s => {
+    slices.forEach(s => {
       s.style.transformOrigin = 'top';
       s.style.transform = 'scaleY(0)';
       s.style.transition = 'none';
     });
-    // force reflow
-    overlay.offsetHeight;
-    // animate in
-    overlay.querySelectorAll('.pt-slice').forEach((s, i) => {
+    overlay.offsetHeight; // force reflow
+    slices.forEach((s, i) => {
       s.style.transition = 'transform 0.45s cubic-bezier(0.76, 0, 0.24, 1)';
       s.style.transitionDelay = (i * 0.055) + 's';
       s.style.transform = 'scaleY(1)';
@@ -1136,14 +482,13 @@
   }
 
   function transitionIn() {
-    // slices start at scaleY(1), retract downward
-    overlay.querySelectorAll('.pt-slice').forEach(s => {
+    slices.forEach(s => {
       s.style.transformOrigin = 'bottom';
       s.style.transform = 'scaleY(1)';
       s.style.transition = 'none';
     });
     overlay.offsetHeight;
-    overlay.querySelectorAll('.pt-slice').forEach((s, i) => {
+    slices.forEach((s, i) => {
       s.style.transition = 'transform 0.55s cubic-bezier(0.76, 0, 0.24, 1)';
       s.style.transitionDelay = (i * 0.06) + 's';
       s.style.transform = 'scaleY(0)';
@@ -1151,21 +496,24 @@
     setTimeout(() => { overlay.style.pointerEvents = 'none'; }, 900);
   }
 
-  // Intercept internal links for transition
-  document.querySelectorAll('a[href]').forEach(link => {
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto')) return;
-    link.addEventListener('click', function(e) {
-      // Let modifier/middle clicks behave natively (new tab, new window, etc.)
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      transitionOut(href);
+  if (!reduceMotion) {
+    // Intercept internal links for transition
+    document.querySelectorAll('a[href]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto')) return;
+      link.addEventListener('click', function(e) {
+        // Let modifier/middle clicks behave natively (new tab, new window, etc.)
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        transitionOut(href);
+      });
     });
-  });
 
-  // Run entrance animation on load
-  window.addEventListener('load', transitionIn);
+    window.addEventListener('load', transitionIn);
+    // Coming back with the Back button restores the page with the slices still down
+    window.addEventListener('pageshow', e => { if (e.persisted) transitionIn(); });
+  }
 </script>
 </body>
 </html>
-<!-- Version 1.0.7 -->
+<!-- Version 1.0.8 -->
